@@ -27,7 +27,7 @@ body{background:var(--bg);color:var(--ink);font:20px/1.5 "Atkinson Hyperlegible"
 h1,h2{font-family:"Outfit","Atkinson Hyperlegible",sans-serif}
 h1{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
 h2{font-size:26px;font-weight:700;line-height:1.22;margin:0 0 22px;text-wrap:pretty}
-.tag{display:inline-block;background:var(--vio);color:#fff;font-weight:700;font-size:16px;border-radius:999px;padding:5px 16px;margin-bottom:14px}
+.tag{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:16px;border-radius:999px;padding:5px 16px;margin-bottom:14px}
 p{margin:0 0 14px}
 a{color:var(--vio)}
 .center{text-align:center}
@@ -64,10 +64,13 @@ details{margin:18px 0 4px;border-top:2px solid var(--line);padding-top:14px}
 summary{font-size:18px;font-weight:700;color:var(--soft);cursor:pointer;min-height:44px;display:flex;align-items:center}
 details ul{padding-left:20px;margin:8px 0 0}
 details li{font-size:16px;margin-bottom:10px;overflow-wrap:anywhere}
-.score{font-family:"Outfit",sans-serif;font-size:72px;font-weight:800;line-height:1;margin:10px 0 6px;color:var(--vio)}
+.score{font-family:"Outfit",sans-serif;font-size:72px;font-weight:800;line-height:1;margin:10px 0 6px;color:var(--ink)}
 .small{font-size:16px;color:var(--soft)}
 .hint{font-size:17px;font-weight:700;color:var(--soft);text-align:center;margin:24px 0 0}
 .qn{font-size:17px;font-weight:700;color:var(--soft);margin:0 0 6px}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.conf i{position:absolute;top:-24px;width:11px;height:17px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
 @media(max-width:380px){body{font-size:19px}h1{font-size:34px}h2{font-size:23px}.opt,.tema{font-size:20px}}
 </style>
@@ -162,8 +165,24 @@ function answer(k){
   a.querySelector('.verdict').scrollIntoView({behavior:'smooth', block:'start'});
   on('next', () => { if (last) end(); else { i++; ask(); } });
 }
+function confetti(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cols = ['#ff5a5f','#2f7df6','#ffb703','#19b88f','#ff7ac0','#8a5cff','#ff8a3d','#14a9d6'];
+  const c = document.createElement('div'); c.className = 'conf'; c.setAttribute('aria-hidden', 'true');
+  for (let k = 0; k < 70; k++) {
+    const p = document.createElement('i');
+    p.style.left = (Math.random() * 100) + '%';
+    p.style.background = cols[k % cols.length];
+    p.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+    p.style.animationDelay = (Math.random() * 0.8) + 's';
+    p.style.transform = 'rotate(' + Math.round(Math.random() * 360) + 'deg)';
+    c.appendChild(p);
+  }
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 5200);
+}
 function end(){
-  i = Q.length; dots(); top();
+  i = Q.length; dots(); top(); confetti();
   card.innerHTML = '<span class="tag">Tema: ' + esc(tema.nombre) + '</span><h1>¡Terminado!</h1><div class="score">' + hits + ' de ' + Q.length + '</div><p>respuestas acertadas.</p>' +
     '<p class="small">Todas las respuestas salen de fuentes oficiales (BOE, Congreso) y de verificadores de bulos.</p>' +
     '<button class="big" id="other">Elegir otro tema</button><button class="ghost" id="again">Jugar este tema otra vez</button>';
