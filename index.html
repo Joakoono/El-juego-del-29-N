@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>¿Quién lo hizo?</title>
+<title>¿Cumplen lo que prometen?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -54,21 +54,34 @@ details a{color:inherit}
 .big{width:100%;min-height:68px;margin-top:22px;border:0;border-radius:18px;background:var(--acc);color:#14212b;font-size:24px;font-weight:700}
 .score{font-size:64px;font-weight:700;line-height:1;margin:10px 0 6px}
 .small{font-size:16px;color:var(--soft)}
+.ghost{width:100%;min-height:60px;margin-top:12px;border:3px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px}
+.ghost:focus-visible,.tema:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+.box{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:18px}
+.box b{display:block;margin-bottom:4px}
+.lead{font-size:22px;font-weight:700;line-height:1.35}
+.steps{display:flex;gap:8px;justify-content:center;margin:18px 0 4px}
+.steps i{width:10px;height:10px;border-radius:50%;background:var(--line)}.steps i.on{width:28px;border-radius:5px;background:var(--acc)}
+.temas{display:grid;gap:12px}
+.tema{width:100%;min-height:64px;padding:14px 18px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+.tema small{font-size:16px;font-weight:400;color:var(--soft);flex:none}
+.tema[disabled]{opacity:.5;cursor:default}
+.hint{font-size:17px;font-weight:700;color:var(--soft);text-align:center;margin:20px 0 0}
+.qn{font-size:17px;font-weight:700;color:var(--soft);margin:0 0 6px}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(12px)}}}
 @media(max-width:380px){body{font-size:19px}h1{font-size:30px}h2{font-size:23px}.opt{font-size:20px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><b>¿Quién lo hizo? El juego del 29-N</b><span id="cnt"></span></div>
+  <div class="top"><b>¿Cumplen lo que prometen?</b><span id="cnt"></span></div>
   <div class="dots" id="dots"></div>
   <div class="card" id="card" aria-live="polite"></div>
 </div>
 <script>
 {
-const D = {"bloque": "Pensiones", "intro": "Lo que cobran los jubilados y cuánto sube cada año.\n\nVerás mucho la sigla «IPC». Significa «Índice de Precios de Consumo». Es la cifra oficial que calcula cada mes el Instituto Nacional de Estadística para medir cuánto suben de precio las cosas en general: la comida, la luz, el alquiler, la gasolina, la ropa... Una subida del IPC representa una subida del coste de la vida.\n\nUn ejemplo: si el IPC es del 3 %, lo que el año pasado costaba 100 euros ahora cuesta 103 euros, porque ha subido el 3 %. Que la pensión suba «con el IPC» quiere decir que sube ese mismo 3 %, para adecuarse a la subida de precios y poder seguir comprando lo mismo que antes.", "preguntas": [{"q": "Febrero de 2026. El Congreso vota subir las pensiones un 2,7 %. ¿Qué partido fue el único que votó en contra?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "Vox", "e": "La subida salió con 317 votos a favor y 33 en contra. Los 33 votos en contra correspondían a los 33 diputados de Vox. PP, PSOE y Compromís votaron a favor. Vox ya había votado en contra de la subida de las pensiones en 2025.\n\n¿Qué dice Vox? Que subir las pensiones sin reformar nada «agota el sistema», y criticó que no hubiera medidas para asegurar que se puedan pagar en el futuro.\n\n¿Qué propone a cambio? En su programa electoral, Vox dice que las pensiones se sostendrán con más empleo, mejores salarios y una economía más productiva. Vox da una alternativa poco detallada en la que no menciona el IPC. Su diputado José María Figaredo, portavoz económico, habló en 2025 de un modelo «mixto» con una parte de «capitalización», en la que cada persona ahorra en un fondo de inversión (en la bolsa) para su propia pensión. Ahora, en 2026, en periodo de precampaña electoral y después del revuelo que surgió con el plan de privatizar las pensiones, Vox niega que quiera «privatizar» el sistema de pensiones: Figaredo dijo que es «objetivamente falso». Sin embargo, aunque el programa de Vox para el 29-N no usa la palabra «privatización» por sí sola, sí incluye la «capitalización con criterios privados». Vox no respondió a las preguntas de Maldita sobre este tema. Maldita es una organización independiente de verificación de bulos y desinformación. Quedan sin aclarar cuestiones como el funcionamiento de ese sistema mixto, qué pasaría con las pensiones actuales o cómo se adaptarían las pensiones a las subidas de precios.", "s": "Fuente oficial · Congreso de los Diputados, votación del 26 de febrero de 2026 || https://www.congreso.es/es/notas-de-prensa\nVerificador de bulos · Newtral, qué votó cada partido || https://www.newtral.es/\nVerificador de bulos · Maldita, qué ha dicho y qué no Figaredo (Vox) sobre las pensiones, 19-10-2026 || https://maldita.es/desinfo/20261019/vox-dice-que-las-pensiones-estan-quebradas-y-apuesta-por-avanzar-en-su-privatizacion/\nPrograma electoral del 29-N (documento original) · Vox || https://www.voxespana.es/"}, {"q": "En 2011, un Gobierno congeló las pensiones: ese año subieron los precios de las cosas pero no subieron las pensiones. ¿Qué partido era?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "PSOE", "e": "Era un Gobierno del PSOE. Solo se libraron las pensiones más bajas: las mínimas y las no contributivas (las de quien no cotizó lo suficiente), que subieron un 1 %.\n\nHoy el PSOE promete en su programa electoral para el 29-N (medida número 100) escribir en la Constitución que las pensiones suban siempre con el IPC.", "s": "Fuente oficial · BOE, Real Decreto-ley 8/2010 (su artículo 4 suspende la subida de las pensiones en 2011) || https://www.boe.es/eli/es/rdl/2010/05/20/8\nFuente oficial · BOE, Real Decreto 1794/2010 (subida de 2011 solo para las pensiones mínimas y no contributivas) || https://www.boe.es/eli/es/rd/2010/12/30/1794\nPrograma electoral del 29-N (documento original) · PSOE, medida 100 || https://www.psoe.es/\nPrensa · Público || https://www.publico.es/\nInstituto Santalucía (centro de estudios de una aseguradora) || https://institutosantalucia.es/"}, {"q": "En 2013 un Gobierno aprobó que las pensiones dejaran de subir con los precios y pasaran a subir con una fórmula, con un mínimo del 0,25 % al año. ¿De qué partido era?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "PP", "e": "Era un Gobierno del PP, con mayoría absoluta. Su argumento: que así el sistema se podría seguir pagando en el futuro.\n\n¿Qué supuso? Mientras los precios casi no subían, el jubilado apenas lo notó. Pero cuando los precios subieron, el pensionista perdió poder adquisitivo (poder de compra).\n\nEsa regla se derogó en diciembre de 2021 con la Ley 21/2021, que presentó el Gobierno de coalición de PSOE y Unidas Podemos. PP y Vox votaron en contra (es la pregunta siguiente).", "s": "Fuente oficial · BOE, Ley 23/2013 (crea el índice de revalorización) || https://www.boe.es/buscar/act.php?id=BOE-A-2013-13617\nFuente oficial · BOE, Ley 21/2021 (deroga ese índice y vuelve al IPC) || https://www.boe.es/buscar/act.php?id=BOE-A-2021-21652\nInstituto Santalucía (centro de estudios de una aseguradora) || https://institutosantalucia.es/"}, {"q": "Diciembre de 2021. Se vota la ley que hace que las pensiones vuelvan a subir cada año con los precios (IPC). ¿Quiénes votaron en contra?", "o": ["PP y Vox", "PSOE y Compromís", "Solo Vox", "Nadie"], "a": "PP y Vox", "e": "PP y Vox votaron en contra; PSOE y Compromís, a favor.\n\n¿Qué alegaba el PP? Que la reforma debilita la sostenibilidad de las pensiones (que se puedan seguir pagando en el futuro), que perjudica a los jóvenes y que subir las cotizaciones frena la creación de empleo.\n\n¿Qué alegaba Vox? Que la ley aumenta el déficit del Estado y encarece contratar. Propuso a cambio recortar gasto público que considera superfluo y eliminar duplicidades entre el Estado y las comunidades autónomas.\n\nHoy el PP promete en su programa electoral subir las pensiones con el IPC. Sin embargo, su historial no ha sido coherente con esto: en 2013, cuando gobernaba con mayoría absoluta, quitó la subida con el IPC; en 2021 votó en contra de recuperarla; y en 2025 y 2026 votó en contra la primera vez que se votó la subida anual y a favor la segunda.\n\n¿Y Vox? En las ocho votaciones sobre pensiones de 2021 a 2026 que constan en el registro del Congreso, Vox no votó a favor ninguna vez: votó en contra seis veces (diciembre de 2021, enero de 2024, enero y febrero de 2025, y enero y febrero de 2026) y se abstuvo dos (enero y marzo de 2023). En la última, la del 26 de febrero de 2026, el decreto trataba solo de la subida de las pensiones: salió con 317 votos a favor y 33 en contra, los de Vox.", "s": "Fuente oficial · Archivo de votaciones del Congreso de los Diputados || https://www.congreso.es/es/opendata/votaciones\nFuente oficial · Congreso de los Diputados, Diario de Sesiones del Pleno del 2 de diciembre de 2021 (argumentos de cada grupo, páginas 87 a 92) || https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-144.PDF\nFuente oficial · BOE, Ley 21/2021 || https://www.boe.es/buscar/act.php?id=BOE-A-2021-21652\nPrograma electoral del 29-N (documento original) · PP || https://www.pp.es/"}, {"q": "¿Qué candidatura promete para estas elecciones volver a la jubilación a los 65 años?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "Compromís", "e": "Lo propone Compromís-Front Valencià. Podemos, que tiene programa propio, va más lejos: propone los 63 años.\n\nLos programas de PP, PSOE y Vox no proponen cambiar la edad de jubilación, que de acuerdo con la ley actual llegará a los 67 años en 2027.\n\nUn matiz: las reformas de pensiones de 2021 y 2023, que aprobó el Gobierno de coalición de PSOE y Unidas Podemos y que Compromís apoyó en el Congreso, no contemplaban la vuelta de la edad de jubilación a los 65 años.", "s": "Programa electoral del 29-N (documento original) · Compromís-Front Valencià || https://compromis.net/\nPrograma electoral del 29-N (documento original) · Podemos || https://podemos.info/\nFuente oficial · BOE, Ley 21/2021 (reforma de 2021) || https://www.boe.es/buscar/act.php?id=BOE-A-2021-21652\nFuente oficial · BOE, Real Decreto-ley 2/2023 (reforma de 2023) || https://www.boe.es/buscar/act.php?id=BOE-A-2023-6967\nFuente oficial · Congreso de los Diputados, Diario de Sesiones del Pleno del 30 de marzo de 2023 (votación de la reforma de 2023) || https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-259.PDF"}]};
-const Q = D.preguntas;
-let i = -1, hits = 0;
+const D = {"temas": [{"nombre": "Sanidad", "intro": "", "preguntas": []}, {"nombre": "Pensiones", "intro": "Lo que cobran los jubilados y cuánto sube cada año.\n\nVerás mucho la sigla «IPC». Significa «Índice de Precios de Consumo». Es la cifra oficial que calcula cada mes el Instituto Nacional de Estadística para medir cuánto suben de precio las cosas en general: la comida, la luz, el alquiler, la gasolina, la ropa... Una subida del IPC representa una subida del coste de la vida.\n\nUn ejemplo: si el IPC es del 3 %, lo que el año pasado costaba 100 euros ahora cuesta 103 euros, porque ha subido el 3 %. Que la pensión suba «con el IPC» quiere decir que sube ese mismo 3 %, para adecuarse a la subida de precios y poder seguir comprando lo mismo que antes.", "preguntas": [{"q": "Febrero de 2026. El Congreso vota subir las pensiones un 2,7 %. ¿Qué partido fue el único que votó en contra?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "Vox", "e": "La subida salió con 317 votos a favor y 33 en contra. Los 33 votos en contra correspondían a los 33 diputados de Vox. PP, PSOE y Compromís votaron a favor. Vox ya había votado en contra de la subida de las pensiones en 2025.\n\n¿Qué dice Vox? Que subir las pensiones sin reformar nada «agota el sistema», y criticó que no hubiera medidas para asegurar que se puedan pagar en el futuro.\n\n¿Qué propone a cambio? En su programa electoral, Vox dice que las pensiones se sostendrán con más empleo, mejores salarios y una economía más productiva. Vox da una alternativa poco detallada en la que no menciona el IPC. Su diputado José María Figaredo, portavoz económico, habló en 2025 de un modelo «mixto» con una parte de «capitalización», en la que cada persona ahorra en un fondo de inversión (en la bolsa) para su propia pensión. Ahora, en 2026, en periodo de precampaña electoral y después del revuelo que surgió con el plan de privatizar las pensiones, Vox niega que quiera «privatizar» el sistema de pensiones: Figaredo dijo que es «objetivamente falso». Sin embargo, aunque el programa de Vox para el 29-N no usa la palabra «privatización» por sí sola, sí incluye la «capitalización con criterios privados». Vox no respondió a las preguntas de Maldita sobre este tema. Maldita es una organización independiente de verificación de bulos y desinformación. Quedan sin aclarar cuestiones como el funcionamiento de ese sistema mixto, qué pasaría con las pensiones actuales o cómo se adaptarían las pensiones a las subidas de precios.", "s": "Fuente oficial · Congreso de los Diputados, votación del 26 de febrero de 2026 || https://www.congreso.es/es/notas-de-prensa\nVerificador de bulos · Newtral, qué votó cada partido || https://www.newtral.es/\nVerificador de bulos · Maldita, qué ha dicho y qué no Figaredo (Vox) sobre las pensiones, 19-10-2026 || https://maldita.es/desinfo/20261019/vox-dice-que-las-pensiones-estan-quebradas-y-apuesta-por-avanzar-en-su-privatizacion/\nPrograma electoral del 29-N (documento original) · Vox || https://www.voxespana.es/"}, {"q": "En 2011, un Gobierno congeló las pensiones: ese año subieron los precios de las cosas pero no subieron las pensiones. ¿Qué partido era?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "PSOE", "e": "Era un Gobierno del PSOE. Solo se libraron las pensiones más bajas: las mínimas y las no contributivas (las de quien no cotizó lo suficiente), que subieron un 1 %.\n\nHoy el PSOE promete en su programa electoral para el 29-N (medida número 100) escribir en la Constitución que las pensiones suban siempre con el IPC.", "s": "Fuente oficial · BOE, Real Decreto-ley 8/2010 (su artículo 4 suspende la subida de las pensiones en 2011) || https://www.boe.es/eli/es/rdl/2010/05/20/8\nFuente oficial · BOE, Real Decreto 1794/2010 (subida de 2011 solo para las pensiones mínimas y no contributivas) || https://www.boe.es/eli/es/rd/2010/12/30/1794\nPrograma electoral del 29-N (documento original) · PSOE, medida 100 || https://www.psoe.es/\nPrensa · Público || https://www.publico.es/\nInstituto Santalucía (centro de estudios de una aseguradora) || https://institutosantalucia.es/"}, {"q": "En 2013 un Gobierno aprobó que las pensiones dejaran de subir con los precios y pasaran a subir con una fórmula, con un mínimo del 0,25 % al año. ¿De qué partido era?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "PP", "e": "Era un Gobierno del PP, con mayoría absoluta. Su argumento: que así el sistema se podría seguir pagando en el futuro.\n\n¿Qué supuso? Mientras los precios casi no subían, el jubilado apenas lo notó. Pero cuando los precios subieron, el pensionista perdió poder adquisitivo (poder de compra).\n\nEsa regla se derogó en diciembre de 2021 con la Ley 21/2021, que presentó el Gobierno de coalición de PSOE y Unidas Podemos. PP y Vox votaron en contra (es la pregunta siguiente).", "s": "Fuente oficial · BOE, Ley 23/2013 (crea el índice de revalorización) || https://www.boe.es/buscar/act.php?id=BOE-A-2013-13617\nFuente oficial · BOE, Ley 21/2021 (deroga ese índice y vuelve al IPC) || https://www.boe.es/buscar/act.php?id=BOE-A-2021-21652\nInstituto Santalucía (centro de estudios de una aseguradora) || https://institutosantalucia.es/"}, {"q": "Diciembre de 2021. Se vota la ley que hace que las pensiones vuelvan a subir cada año con los precios (IPC). ¿Quiénes votaron en contra?", "o": ["PP y Vox", "PSOE y Compromís", "Solo Vox", "Nadie"], "a": "PP y Vox", "e": "PP y Vox votaron en contra; PSOE y Compromís, a favor.\n\n¿Qué alegaba el PP? Que la reforma debilita la sostenibilidad de las pensiones (que se puedan seguir pagando en el futuro), que perjudica a los jóvenes y que subir las cotizaciones frena la creación de empleo.\n\n¿Qué alegaba Vox? Que la ley aumenta el déficit del Estado y encarece contratar. Propuso a cambio recortar gasto público que considera superfluo y eliminar duplicidades entre el Estado y las comunidades autónomas.\n\nHoy el PP promete en su programa electoral subir las pensiones con el IPC. Sin embargo, su historial no ha sido coherente con esto: en 2013, cuando gobernaba con mayoría absoluta, quitó la subida con el IPC; en 2021 votó en contra de recuperarla; y en 2025 y 2026 votó en contra la primera vez que se votó la subida anual y a favor la segunda.\n\n¿Y Vox? En las ocho votaciones sobre pensiones de 2021 a 2026 que constan en el registro del Congreso, Vox no votó a favor ninguna vez: votó en contra seis veces (diciembre de 2021, enero de 2024, enero y febrero de 2025, y enero y febrero de 2026) y se abstuvo dos (enero y marzo de 2023). En la última, la del 26 de febrero de 2026, el decreto trataba solo de la subida de las pensiones: salió con 317 votos a favor y 33 en contra, los de Vox.", "s": "Fuente oficial · Archivo de votaciones del Congreso de los Diputados || https://www.congreso.es/es/opendata/votaciones\nFuente oficial · Congreso de los Diputados, Diario de Sesiones del Pleno del 2 de diciembre de 2021 (argumentos de cada grupo, páginas 87 a 92) || https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-144.PDF\nFuente oficial · BOE, Ley 21/2021 || https://www.boe.es/buscar/act.php?id=BOE-A-2021-21652\nPrograma electoral del 29-N (documento original) · PP || https://www.pp.es/"}, {"q": "¿Qué candidatura promete para estas elecciones volver a la jubilación a los 65 años?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "Compromís", "e": "Lo propone Compromís-Front Valencià. Podemos, que tiene programa propio, va más lejos: propone los 63 años.\n\nLos programas de PP, PSOE y Vox no proponen cambiar la edad de jubilación, que de acuerdo con la ley actual llegará a los 67 años en 2027.\n\nUn matiz: las reformas de pensiones de 2021 y 2023, que aprobó el Gobierno de coalición de PSOE y Unidas Podemos y que Compromís apoyó en el Congreso, no contemplaban la vuelta de la edad de jubilación a los 65 años.", "s": "Programa electoral del 29-N (documento original) · Compromís-Front Valencià || https://compromis.net/\nPrograma electoral del 29-N (documento original) · Podemos || https://podemos.info/\nFuente oficial · BOE, Ley 21/2021 (reforma de 2021) || https://www.boe.es/buscar/act.php?id=BOE-A-2021-21652\nFuente oficial · BOE, Real Decreto-ley 2/2023 (reforma de 2023) || https://www.boe.es/buscar/act.php?id=BOE-A-2023-6967\nFuente oficial · Congreso de los Diputados, Diario de Sesiones del Pleno del 30 de marzo de 2023 (votación de la reforma de 2023) || https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-259.PDF"}]}, {"nombre": "Inmigración", "intro": "", "preguntas": []}, {"nombre": "Economía", "intro": "", "preguntas": []}, {"nombre": "Corrupción", "intro": "", "preguntas": []}, {"nombre": "Escándalos y bulos", "intro": "", "preguntas": []}, {"nombre": "Energía", "intro": "", "preguntas": []}, {"nombre": "Vivienda", "intro": "", "preguntas": []}]};
+const T = D.temas;
+let tema = null, Q = [], i = -1, hits = 0;
 const res = [];
 const card = document.getElementById('card');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -78,27 +91,62 @@ const srcs = t => t.split('\n').filter(Boolean).map(l => {
   return url && /^https?:\/\//.test(url) ? '<li><a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(lab) + '</a></li>' : '<li>' + esc(lab) + '</li>';
 }).join('');
 const L = 'ABCDE';
+const BACK = '<span aria-hidden="true">←</span> Toca aquí para volver atrás';
+const top = () => window.scrollTo({top:0, behavior:'smooth'});
+const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
 function dots(){
-  document.getElementById('dots').innerHTML = Q.map((_, k) => '<i class="' + (res[k] === true ? 'ok' : res[k] === false ? 'no' : k === i ? 'now' : '') + '"></i>').join('');
-  document.getElementById('cnt').textContent = i >= 0 && i < Q.length ? 'Pregunta ' + (i + 1) + ' de ' + Q.length : '';
+  const d = document.getElementById('dots');
+  d.innerHTML = tema && i >= 0 ? Q.map((_, k) => '<i class="' + (res[k] === true ? 'ok' : res[k] === false ? 'no' : k === i ? 'now' : '') + '"></i>').join('') : '';
+  document.getElementById('cnt').textContent = tema && i >= 0 && i < Q.length ? 'Pregunta ' + (i + 1) + ' de ' + Q.length : '';
 }
-function top(){ window.scrollTo({top:0, behavior:'smooth'}); }
-function intro(){
-  i = -1; hits = 0; res.length = 0; dots();
-  card.innerHTML = '<span class="tag">' + esc(D.bloque) + '</span><h1>Un juego de preguntas con datos comprobados</h1>' + paras(D.intro) +
-    '<p class="small">Toca una respuesta. Después verás la explicación y de dónde sale cada dato.</p><button class="big" id="go">Empezar</button>';
-  document.getElementById('go').onclick = () => { i = 0; ask(); };
+function reset(){ tema = null; Q = []; i = -1; hits = 0; res.length = 0; dots(); top(); }
+function steps(n){ return '<div class="steps">' + [0,1].map(k => '<i class="' + (k === n ? 'on' : '') + '"></i>').join('') + '</div>'; }
+
+function intro1(){
+  reset();
+  card.innerHTML = '<h1>¿Cumplen lo que prometen?</h1>' +
+    '<p class="lead">Los políticos prometen de todo en periodo de campaña electoral, pero ¿cumplen lo que prometen?</p>' +
+    '<p>En este juego se pone el foco en los hechos: ¿qué han votado los partidos en el Congreso? ¿Qué leyes han aprobado y cuáles han bloqueado? ¿Cumplen con lo que prometen?</p>' +
+    steps(0) + '<button class="ghost" id="more">Toca aquí para saber más</button><button class="big" id="play">¡Toca aquí para empezar a jugar!</button>';
+  on('more', intro2); on('play', temas);
+}
+function intro2(){
+  reset();
+  card.innerHTML = '<h2>Aviso antes de empezar a jugar</h2>' +
+    '<div class="box">Este juego es completamente anónimo: nadie más que tú puede ver cómo juegas, lo que eliges o tus resultados.</div>' +
+    '<div class="box">La intención de este juego es divertirse y aprender, no convencer para votar a un partido concreto: hay preguntas incómodas para todos los partidos.</div>' +
+    '<div class="box"><b>¿Quién ha hecho este juego?</b>Joaquina, una persona harta de bulos, sin afiliación política. He hecho este juego para mis padres, pero lo puede jugar quien quiera.</div>' +
+    '<div class="box">Solo he incluido datos verificados. Cada pregunta incluye sus fuentes. Si encuentras un error, ponte en contacto conmigo para corregirlo: <a href="mailto:joaquina@posteo.de">joaquina@posteo.de</a></div>' +
+    steps(1) + '<button class="big" id="play">¡Toca aquí para empezar a jugar!</button><button class="ghost" id="back">' + BACK + '</button>';
+  on('play', temas); on('back', intro1);
+}
+function temas(){
+  reset();
+  card.innerHTML = '<h2>Toca un tema para comenzar</h2><div class="temas">' +
+    T.map((t, k) => '<button class="tema" data-k="' + k + '"' + (t.preguntas.length ? '' : ' disabled') + '><span>' + esc(t.nombre) + '</span><small>' +
+      (t.preguntas.length ? t.preguntas.length + ' preguntas' : 'próximamente') + '</small></button>').join('') +
+    '</div><button class="ghost" id="back">' + BACK + '</button>';
+  card.querySelectorAll('.tema').forEach(b => b.onclick = () => temaIntro(T[+b.dataset.k]));
+  on('back', intro2);
+}
+function temaIntro(t){
+  reset(); tema = t; Q = t.preguntas;
+  card.innerHTML = '<span class="tag">Tema</span><h1>' + esc(t.nombre) + '</h1>' + paras(t.intro || '') +
+    '<button class="big" id="play">¡Toca aquí para empezar a jugar!</button><button class="ghost" id="back">' + BACK + '</button>';
+  on('play', () => { i = 0; ask(); }); on('back', temas);
 }
 function ask(){
   dots(); top();
   const q = Q[i];
-  card.innerHTML = '<span class="tag">' + esc(D.bloque) + '</span><h2>' + esc(q.q) + '</h2><div class="opts">' +
-    q.o.map((o, k) => '<button class="opt" data-k="' + k + '"><span class="l">' + L[k] + '</span><span>' + esc(o) + '</span></button>').join('') + '</div><div id="after"></div>';
+  card.innerHTML = '<span class="tag">Tema: ' + esc(tema.nombre) + '</span><p class="qn">Pregunta ' + (i + 1) + ':</p><h2>' + esc(q.q) + '</h2><div class="opts">' +
+    q.o.map((o, k) => '<button class="opt" data-k="' + k + '"><span class="l">' + L[k] + '</span><span>' + esc(o) + '</span></button>').join('') +
+    '</div><div id="after"><p class="hint">Toca la respuesta que creas correcta para revelar la solución</p><button class="ghost" id="back">' + BACK + '</button></div>';
   card.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
+  on('back', () => { if (i > 0) { i--; ask(); } else temaIntro(tema); });
 }
 function answer(k){
   const q = Q[i], ok = q.o[k] === q.a;
-  res[i] = ok; if (ok) hits++;
+  if (res[i] === undefined) { res[i] = ok; if (ok) hits++; }
   card.querySelectorAll('.opt').forEach(b => {
     const v = q.o[+b.dataset.k]; b.disabled = true;
     if (v === q.a) b.classList.add('right'); else if (+b.dataset.k === k) b.classList.add('wrong'); else b.classList.add('dim');
@@ -110,15 +158,16 @@ function answer(k){
     '<button class="big" id="next">' + (last ? 'Ver resultado' : 'Siguiente pregunta') + '</button>';
   dots();
   a.querySelector('.verdict').scrollIntoView({behavior:'smooth', block:'start'});
-  document.getElementById('next').onclick = () => { if (last) end(); else { i++; ask(); } };
+  on('next', () => { if (last) end(); else { i++; ask(); } });
 }
 function end(){
   i = Q.length; dots(); top();
-  card.innerHTML = '<span class="tag">' + esc(D.bloque) + '</span><h1>¡Terminado!</h1><div class="score">' + hits + ' de ' + Q.length + '</div><p>respuestas acertadas.</p>' +
-    '<p class="small">Todas las respuestas salen de fuentes oficiales (BOE, Congreso) y de verificadores de bulos.</p><button class="big" id="again">Jugar otra vez</button>';
-  document.getElementById('again').onclick = intro;
+  card.innerHTML = '<span class="tag">Tema: ' + esc(tema.nombre) + '</span><h1>¡Terminado!</h1><div class="score">' + hits + ' de ' + Q.length + '</div><p>respuestas acertadas.</p>' +
+    '<p class="small">Todas las respuestas salen de fuentes oficiales (BOE, Congreso) y de verificadores de bulos.</p>' +
+    '<button class="big" id="other">Elegir otro tema</button><button class="ghost" id="again">Jugar este tema otra vez</button>';
+  on('other', temas); const t = tema; on('again', () => temaIntro(t));
 }
-intro();
+intro1();
 }
 </script>
 </body>
