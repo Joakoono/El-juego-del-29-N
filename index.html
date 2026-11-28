@@ -68,6 +68,22 @@ details a{color:inherit}
 .tema[disabled]{opacity:.5;cursor:default}
 .hint{font-size:17px;font-weight:700;color:var(--soft);text-align:center;margin:20px 0 0}
 .qn{font-size:17px;font-weight:700;color:var(--soft);margin:0 0 6px}
+/* Sin tarjeta: contenido directo sobre el fondo azul */
+body,.card{color:#fff}
+.card{background:none;box-shadow:none;border-radius:0;padding:6px 4px 0}
+.opt{background:#fff;color:#14212b;border-color:#fff}
+.opt .l{background:#dfe2f6;color:#14212b}
+.opt.right{background:#e5f5ea;border-color:#1e7b3a}.opt.right .l{background:#1e7b3a;color:#fff}
+.opt.wrong{background:#fbe9e7;border-color:#b3261e}.opt.wrong .l{background:#b3261e;color:#fff}
+.opt.dim{opacity:.55}
+.verdict.ok{color:#8ee6ad}.verdict.no{color:#ffb4a9}
+details{border-top-color:rgba(255,255,255,.35)}
+summary,.small,.hint,.qn,.tema small{color:#d3d7f8}
+.ghost{background:#c7cbf5;color:#14212b;border-color:#c7cbf5}
+.box{border-color:rgba(255,255,255,.45)}
+.steps i{background:rgba(255,255,255,.35)}
+.tema{background:none;color:#fff;border-color:rgba(255,255,255,.7)}
+.card a{color:#fff}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(12px)}}}
 @media(max-width:380px){body{font-size:19px}h1{font-size:30px}h2{font-size:23px}.opt{font-size:20px}}
 </style>
