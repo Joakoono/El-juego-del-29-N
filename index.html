@@ -170,7 +170,7 @@ function answer(k){
   });
   const last = i === Q.length - 1;
   const a = document.getElementById('after');
-  a.innerHTML = '<div class="verdict ' + (ok ? 'ok">' + ICON_OK + '<span>¡Correcto!</span>' : 'no">' + ICON_NO + '<span>No, la respuesta es: ' + esc(q.a) + '</span>') + '</div><div class="expl">' + cutp(q.e, q.c) + '</div>' +
+  a.innerHTML = '<div class="verdict ' + (ok ? 'ok">' + ICON_OK + '<span>¡Correcto!</span>' : 'no">' + ICON_NO + '<span>La respuesta correcta es: ' + esc(q.a) + '</span>') + '</div><div class="expl">' + cutp(q.e, q.c) + '</div>' +
     '<details><summary>Ver de dónde salen los datos</summary><ul>' + srcs(q.s) + '</ul></details>' +
     '<button class="big" id="next">' + (last ? 'Ver resultado' : 'Siguiente pregunta') + '</button>';
   dots();
