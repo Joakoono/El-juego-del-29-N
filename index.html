@@ -58,6 +58,7 @@ details a{color:inherit}
 .ghost:focus-visible,.tema:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
 .box{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:18px}
 .box b{display:block;margin-bottom:4px}
+.center{text-align:center}.center .ghost{justify-content:center}
 .hero{display:block;width:100%;height:auto;margin:6px 0 18px}
 .lead{font-size:22px;font-weight:700;line-height:1.35}
 .steps{display:flex;gap:8px;justify-content:center;margin:18px 0 4px}
@@ -124,11 +125,11 @@ function steps(n){ return '<div class="steps">' + [0,1].map(k => '<i class="' + 
 
 function intro1(){
   reset();
-  card.innerHTML = '<h1>¿Cumplen lo que prometen?</h1>' +
+  card.innerHTML = '<div class="center"><h1>¿Cumplen lo que prometen?</h1>' +
     '<img class="hero" src="parlamento.png" alt="Hemiciclo del Congreso con escaños de colores, una lupa que examina una parte y un muñeco con nariz larga de Pinocho">' +
     '<p class="lead">Los políticos prometen de todo en periodo de campaña electoral, pero ¿cumplen lo que prometen?</p>' +
     '<p>En este juego se pone el foco en los hechos: ¿qué han votado los partidos en el Congreso? ¿Qué leyes han aprobado y cuáles han bloqueado?</p>' +
-    '<button class="ghost" id="more">Toca aquí para saber más</button><button class="big" id="play">Toca aquí para jugar</button>';
+    '<button class="ghost" id="more">Toca aquí para saber más</button><button class="big" id="play">Toca aquí para jugar</button></div>';
   on('more', intro2); on('play', temas);
 }
 function intro2(){
