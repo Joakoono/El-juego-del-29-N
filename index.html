@@ -13,7 +13,7 @@
    COLOUR and TYPE: white card on deep green-blue felt; one warm yellow accent; Atkinson Hyperlegible, made for low vision.
    LAYOUT: one column, max 640px, everything stacked; buttons full width, 64px tall. */
 :root{color-scheme:light dark;
---felt:light-dark(#0f4c5c,#0a2a33);--card:light-dark(#ffffff,#152a31);--ink:light-dark(#14212b,#eef3f4);
+--felt:#2e3890;--card:light-dark(#ffffff,#152a31);--ink:light-dark(#14212b,#eef3f4);
 --soft:light-dark(#4a5a63,#b5c3c7);--line:light-dark(#d6dee1,#2c454d);--acc:#f2b705;
 --ok:light-dark(#1e7b3a,#5fd38a);--okbg:light-dark(#e5f5ea,#173826);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe9e7,#3a1d1b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -108,8 +108,8 @@ function intro1(){
   card.innerHTML = '<h1>¿Cumplen lo que prometen?</h1>' +
     '<img class="hero" src="parlamento.png" alt="Hemiciclo del Congreso con escaños de colores, una lupa que examina una parte y un muñeco con nariz larga de Pinocho">' +
     '<p class="lead">Los políticos prometen de todo en periodo de campaña electoral, pero ¿cumplen lo que prometen?</p>' +
-    '<p>En este juego se pone el foco en los hechos: ¿qué han votado los partidos en el Congreso? ¿Qué leyes han aprobado y cuáles han bloqueado? ¿Cumplen con lo que prometen?</p>' +
-    steps(0) + '<button class="ghost" id="more">Toca aquí para saber más</button><button class="big" id="play">¡Toca aquí para empezar a jugar!</button>';
+    '<p>En este juego se pone el foco en los hechos: ¿qué han votado los partidos en el Congreso? ¿Qué leyes han aprobado y cuáles han bloqueado?</p>' +
+    '<button class="ghost" id="more">Toca aquí para saber más</button><button class="big" id="play">¡Toca aquí para empezar a jugar!</button>';
   on('more', intro2); on('play', temas);
 }
 function intro2(){
