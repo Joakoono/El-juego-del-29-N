@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Quién lo hizo?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, calm, plain; a game for very old parents, read on a phone.
+   IDEA: a big printed quiz card, one question per card, like a family board game.
+   PICTURE: the card itself, with large tap-to-answer buttons and a dot track of progress.
+   COLOUR and TYPE: white card on deep green-blue felt; one warm yellow accent; Atkinson Hyperlegible, made for low vision.
+   LAYOUT: one column, max 640px, everything stacked; buttons full width, 64px tall. */
+:root{color-scheme:light dark;
+--felt:light-dark(#0f4c5c,#0a2a33);--card:light-dark(#ffffff,#152a31);--ink:light-dark(#14212b,#eef3f4);
+--soft:light-dark(#4a5a63,#b5c3c7);--line:light-dark(#d6dee1,#2c454d);--acc:#f2b705;
+--ok:light-dark(#1e7b3a,#5fd38a);--okbg:light-dark(#e5f5ea,#173826);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fbe9e7,#3a1d1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--felt);color:var(--ink);font:20px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+.top{color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 4px 14px}
+.top b{font-size:20px}
+.top span{font-size:18px;opacity:.9}
+.dots{display:flex;gap:8px;margin:0 4px 14px}
+.dots i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25)}
+.dots i.ok{background:#5fd38a}.dots i.no{background:#ff8a80}.dots i.now{background:var(--acc)}
+.card{background:var(--card);border-radius:22px;padding:26px 22px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+h1{font-size:34px;line-height:1.1;margin:0 0 14px;text-wrap:balance}
+h2{font-size:25px;line-height:1.25;margin:0 0 22px;text-wrap:pretty}
+.tag{display:inline-block;background:var(--acc);color:#14212b;font-weight:700;font-size:16px;border-radius:999px;padding:4px 14px;margin-bottom:14px}
+p{margin:0 0 14px}
+.opts{display:grid;gap:12px}
+button{font:inherit;cursor:pointer}
+.opt{width:100%;min-height:64px;text-align:left;padding:14px 18px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;font-weight:700;display:flex;align-items:center;gap:14px}
+.opt .l{flex:none;width:36px;height:36px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:18px}
+.opt:focus-visible,.big:focus-visible,summary:focus-visible{outline:4px solid var(--acc);outline-offset:3px}
+.opt[disabled]{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.opt.wrong .l{background:var(--no);color:#fff}
+.opt.dim{opacity:.5}
+.verdict{font-size:26px;font-weight:700;margin:24px 0 10px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
+.expl p{font-size:20px}
+details{margin:18px 0 4px;border-top:2px solid var(--line);padding-top:14px}
+summary{font-size:18px;font-weight:700;color:var(--soft);cursor:pointer;min-height:44px;display:flex;align-items:center}
+details ul{padding-left:20px;margin:8px 0 0}
+details li{font-size:16px;margin-bottom:10px;overflow-wrap:anywhere}
+details a{color:inherit}
+.big{width:100%;min-height:68px;margin-top:22px;border:0;border-radius:18px;background:var(--acc);color:#14212b;font-size:24px;font-weight:700}
+.score{font-size:64px;font-weight:700;line-height:1;margin:10px 0 6px}
+.small{font-size:16px;color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(12px)}}}
+@media(max-width:380px){body{font-size:19px}h1{font-size:30px}h2{font-size:23px}.opt{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>¿Quién lo hizo? El juego del 29-N</b><span id="cnt"></span></div>
+  <div class="dots" id="dots"></div>
+  <div class="card" id="card" aria-live="polite"></div>
+</div>
+<script>
+{
+const D = {"bloque": "Pensiones", "intro": "Lo que cobran los jubilados y cuánto sube cada año.\n\nVerás mucho la sigla «IPC». Significa «Índice de Precios de Consumo». Es la cifra oficial que calcula cada mes el Instituto Nacional de Estadística para medir cuánto suben de precio las cosas en general: la comida, la luz, el alquiler, la gasolina, la ropa... Una subida del IPC representa una subida del coste de la vida.\n\nUn ejemplo: si el IPC es del 3 %, lo que el año pasado costaba 100 euros ahora cuesta 103 euros, porque ha subido el 3 %. Que la pensión suba «con el IPC» quiere decir que sube ese mismo 3 %, para adecuarse a la subida de precios y poder seguir comprando lo mismo que antes.", "preguntas": [{"q": "Febrero de 2026. El Congreso vota subir las pensiones un 2,7 %. ¿Qué partido fue el único que votó en contra?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "Vox", "e": "La subida salió con 317 votos a favor y 33 en contra. Los 33 votos en contra correspondían a los 33 diputados de Vox. PP, PSOE y Compromís votaron a favor. Vox ya había votado en contra de la subida de las pensiones en 2025.\n\n¿Qué dice Vox? Que subir las pensiones sin reformar nada «agota el sistema», y criticó que no hubiera medidas para asegurar que se puedan pagar en el futuro.\n\n¿Qué propone a cambio? En su programa electoral, Vox dice que las pensiones se sostendrán con más empleo, mejores salarios y una economía más productiva. Vox da una alternativa poco detallada en la que no menciona el IPC. Su diputado José María Figaredo, portavoz económico, habló en 2025 de un modelo «mixto» con una parte de «capitalización», en la que cada persona ahorra en un fondo de inversión (en la bolsa) para su propia pensión. Ahora, en 2026, en periodo de precampaña electoral y después del revuelo que surgió con el plan de privatizar las pensiones, Vox niega que quiera «privatizar» el sistema de pensiones: Figaredo dijo que es «objetivamente falso». Sin embargo, aunque el programa de Vox para el 29-N no usa la palabra «privatización» por sí sola, sí incluye la «capitalización con criterios privados». Vox no respondió a las preguntas de Maldita sobre este tema. Maldita es una organización independiente de verificación de bulos y desinformación. Quedan sin aclarar cuestiones como el funcionamiento de ese sistema mixto, qué pasaría con las pensiones actuales o cómo se adaptarían las pensiones a las subidas de precios.", "s": "Fuente oficial · Congreso de los Diputados, votación del 26 de febrero de 2026 || https://www.congreso.es/es/notas-de-prensa\nVerificador de bulos · Newtral, qué votó cada partido || https://www.newtral.es/\nVerificador de bulos · Maldita, qué ha dicho y qué no Figaredo (Vox) sobre las pensiones, 19-10-2026 || https://maldita.es/desinfo/20261019/vox-dice-que-las-pensiones-estan-quebradas-y-apuesta-por-avanzar-en-su-privatizacion/\nPrograma electoral del 29-N (documento original) · Vox || https://www.voxespana.es/"}, {"q": "En 2011, un Gobierno congeló las pensiones: ese año subieron los precios de las cosas pero no subieron las pensiones. ¿Qué partido era?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "PSOE", "e": "Era un Gobierno del PSOE. Solo se libraron las pensiones más bajas: las mínimas y las no contributivas (las de quien no cotizó lo suficiente), que subieron un 1 %.\n\nHoy el PSOE promete en su programa electoral para el 29-N (medida número 100) escribir en la Constitución que las pensiones suban siempre con el IPC.", "s": "Fuente oficial · BOE, Real Decreto-ley 8/2010 (su artículo 4 suspende la subida de las pensiones en 2011) || https://www.boe.es/eli/es/rdl/2010/05/20/8\nFuente oficial · BOE, Real Decreto 1794/2010 (subida de 2011 solo para las pensiones mínimas y no contributivas) || https://www.boe.es/eli/es/rd/2010/12/30/1794\nPrograma electoral del 29-N (documento original) · PSOE, medida 100 || https://www.psoe.es/\nPrensa · Público || https://www.publico.es/\nInstituto Santalucía (centro de estudios de una aseguradora) || https://institutosantalucia.es/"}, {"q": "En 2013 un Gobierno aprobó que las pensiones dejaran de subir con los precios y pasaran a subir con una fórmula, con un mínimo del 0,25 % al año. ¿De qué partido era?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "PP", "e": "Era un Gobierno del PP, con mayoría absoluta. Su argumento: que así el sistema se podría seguir pagando en el futuro.\n\n¿Qué supuso? Mientras los precios casi no subían, el jubilado apenas lo notó. Pero cuando los precios subieron, el pensionista perdió poder adquisitivo (poder de compra).\n\nEsa regla se derogó en diciembre de 2021 con la Ley 21/2021, que presentó el Gobierno de coalición de PSOE y Unidas Podemos. PP y Vox votaron en contra (es la pregunta siguiente).", "s": "Fuente oficial · BOE, Ley 23/2013 (crea el índice de revalorización) || https://www.boe.es/buscar/act.php?id=BOE-A-2013-13617\nFuente oficial · BOE, Ley 21/2021 (deroga ese índice y vuelve al IPC) || https://www.boe.es/buscar/act.php?id=BOE-A-2021-21652\nInstituto Santalucía (centro de estudios de una aseguradora) || https://institutosantalucia.es/"}, {"q": "Diciembre de 2021. Se vota la ley que hace que las pensiones vuelvan a subir cada año con los precios (IPC). ¿Quiénes votaron en contra?", "o": ["PP y Vox", "PSOE y Compromís", "Solo Vox", "Nadie"], "a": "PP y Vox", "e": "PP y Vox votaron en contra; PSOE y Compromís, a favor.\n\n¿Qué alegaba el PP? Que la reforma debilita la sostenibilidad de las pensiones (que se puedan seguir pagando en el futuro), que perjudica a los jóvenes y que subir las cotizaciones frena la creación de empleo.\n\n¿Qué alegaba Vox? Que la ley aumenta el déficit del Estado y encarece contratar. Propuso a cambio recortar gasto público que considera superfluo y eliminar duplicidades entre el Estado y las comunidades autónomas.\n\nHoy el PP promete en su programa electoral subir las pensiones con el IPC. Sin embargo, su historial no ha sido coherente con esto: en 2013, cuando gobernaba con mayoría absoluta, quitó la subida con el IPC; en 2021 votó en contra de recuperarla; y en 2025 y 2026 votó en contra la primera vez que se votó la subida anual y a favor la segunda.\n\n¿Y Vox? En las ocho votaciones sobre pensiones de 2021 a 2026 que constan en el registro del Congreso, Vox no votó a favor ninguna vez: votó en contra seis veces (diciembre de 2021, enero de 2024, enero y febrero de 2025, y enero y febrero de 2026) y se abstuvo dos (enero y marzo de 2023). En la última, la del 26 de febrero de 2026, el decreto trataba solo de la subida de las pensiones: salió con 317 votos a favor y 33 en contra, los de Vox.", "s": "Fuente oficial · Archivo de votaciones del Congreso de los Diputados || https://www.congreso.es/es/opendata/votaciones\nFuente oficial · Congreso de los Diputados, Diario de Sesiones del Pleno del 2 de diciembre de 2021 (argumentos de cada grupo, páginas 87 a 92) || https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-144.PDF\nFuente oficial · BOE, Ley 21/2021 || https://www.boe.es/buscar/act.php?id=BOE-A-2021-21652\nPrograma electoral del 29-N (documento original) · PP || https://www.pp.es/"}, {"q": "¿Qué candidatura promete para estas elecciones volver a la jubilación a los 65 años?", "o": ["Compromís", "PP", "PSOE", "Vox"], "a": "Compromís", "e": "Lo propone Compromís-Front Valencià. Podemos, que tiene programa propio, va más lejos: propone los 63 años.\n\nLos programas de PP, PSOE y Vox no proponen cambiar la edad de jubilación, que de acuerdo con la ley actual llegará a los 67 años en 2027.\n\nUn matiz: las reformas de pensiones de 2021 y 2023, que aprobó el Gobierno de coalición de PSOE y Unidas Podemos y que Compromís apoyó en el Congreso, no contemplaban la vuelta de la edad de jubilación a los 65 años.", "s": "Programa electoral del 29-N (documento original) · Compromís-Front Valencià || https://compromis.net/\nPrograma electoral del 29-N (documento original) · Podemos || https://podemos.info/\nFuente oficial · BOE, Ley 21/2021 (reforma de 2021) || https://www.boe.es/buscar/act.php?id=BOE-A-2021-21652\nFuente oficial · BOE, Real Decreto-ley 2/2023 (reforma de 2023) || https://www.boe.es/buscar/act.php?id=BOE-A-2023-6967\nFuente oficial · Congreso de los Diputados, Diario de Sesiones del Pleno del 30 de marzo de 2023 (votación de la reforma de 2023) || https://www.congreso.es/public_oficiales/L14/CONG/DS/PL/DSCD-14-PL-259.PDF"}]};
+const Q = D.preguntas;
+let i = -1, hits = 0;
+const res = [];
+const card = document.getElementById('card');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paras = t => t.split(/\n\s*\n/).map(p => '<p>' + esc(p).replace(/\n/g,'<br>') + '</p>').join('');
+const srcs = t => t.split('\n').filter(Boolean).map(l => {
+  const [lab, url] = l.split('||').map(x => x.trim());
+  return url && /^https?:\/\//.test(url) ? '<li><a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(lab) + '</a></li>' : '<li>' + esc(lab) + '</li>';
+}).join('');
+const L = 'ABCDE';
+function dots(){
+  document.getElementById('dots').innerHTML = Q.map((_, k) => '<i class="' + (res[k] === true ? 'ok' : res[k] === false ? 'no' : k === i ? 'now' : '') + '"></i>').join('');
+  document.getElementById('cnt').textContent = i >= 0 && i < Q.length ? 'Pregunta ' + (i + 1) + ' de ' + Q.length : '';
+}
+function top(){ window.scrollTo({top:0, behavior:'smooth'}); }
+function intro(){
+  i = -1; hits = 0; res.length = 0; dots();
+  card.innerHTML = '<span class="tag">' + esc(D.bloque) + '</span><h1>Un juego de preguntas con datos comprobados</h1>' + paras(D.intro) +
+    '<p class="small">Toca una respuesta. Después verás la explicación y de dónde sale cada dato.</p><button class="big" id="go">Empezar</button>';
+  document.getElementById('go').onclick = () => { i = 0; ask(); };
+}
+function ask(){
+  dots(); top();
+  const q = Q[i];
+  card.innerHTML = '<span class="tag">' + esc(D.bloque) + '</span><h2>' + esc(q.q) + '</h2><div class="opts">' +
+    q.o.map((o, k) => '<button class="opt" data-k="' + k + '"><span class="l">' + L[k] + '</span><span>' + esc(o) + '</span></button>').join('') + '</div><div id="after"></div>';
+  card.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
+}
+function answer(k){
+  const q = Q[i], ok = q.o[k] === q.a;
+  res[i] = ok; if (ok) hits++;
+  card.querySelectorAll('.opt').forEach(b => {
+    const v = q.o[+b.dataset.k]; b.disabled = true;
+    if (v === q.a) b.classList.add('right'); else if (+b.dataset.k === k) b.classList.add('wrong'); else b.classList.add('dim');
+  });
+  const last = i === Q.length - 1;
+  const a = document.getElementById('after');
+  a.innerHTML = '<div class="verdict ' + (ok ? 'ok">¡Correcto!' : 'no">No era esa. La respuesta es: ' + esc(q.a)) + '</div><div class="expl">' + paras(q.e) + '</div>' +
+    '<details><summary>Ver de dónde salen los datos</summary><ul>' + srcs(q.s) + '</ul></details>' +
+    '<button class="big" id="next">' + (last ? 'Ver resultado' : 'Siguiente pregunta') + '</button>';
+  dots();
+  a.querySelector('.verdict').scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById('next').onclick = () => { if (last) end(); else { i++; ask(); } };
+}
+function end(){
+  i = Q.length; dots(); top();
+  card.innerHTML = '<span class="tag">' + esc(D.bloque) + '</span><h1>¡Terminado!</h1><div class="score">' + hits + ' de ' + Q.length + '</div><p>respuestas acertadas.</p>' +
+    '<p class="small">Todas las respuestas salen de fuentes oficiales (BOE, Congreso) y de verificadores de bulos.</p><button class="big" id="again">Jugar otra vez</button>';
+  document.getElementById('again').onclick = intro;
+}
+intro();
+}
+</script>
+</body>
+</html>
