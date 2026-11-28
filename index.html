@@ -65,6 +65,7 @@ summary{font-size:18px;font-weight:700;color:var(--soft);cursor:pointer;min-heig
 details ul{padding-left:20px;margin:8px 0 0}
 details li{font-size:16px;margin-bottom:10px;overflow-wrap:anywhere}
 .score{font-family:"Outfit",sans-serif;font-size:72px;font-weight:800;line-height:1;margin:10px 0 6px;color:var(--ink)}
+.scorelab{font-family:"Outfit",sans-serif;font-size:30px;font-weight:700;line-height:1.15;margin:0 0 18px}
 .small{font-size:16px;color:var(--soft)}
 .hint{font-size:17px;font-weight:700;color:var(--soft);text-align:center;margin:24px 0 0}
 .qn{font-size:17px;font-weight:700;color:var(--soft);margin:0 0 6px}
@@ -183,7 +184,7 @@ function confetti(){
 }
 function end(){
   i = Q.length; dots(); top(); confetti();
-  card.innerHTML = '<span class="tag">Tema: ' + esc(tema.nombre) + '</span><h1>¡Terminado!</h1><div class="score">' + hits + ' de ' + Q.length + '</div><p>respuestas acertadas.</p>' +
+  card.innerHTML = '<span class="tag">Tema: ' + esc(tema.nombre) + '</span><h1>¡Terminado!</h1><div class="score">' + hits + ' de ' + Q.length + '</div><p class="scorelab">respuestas acertadas</p>' +
     '<p class="small">Todas las respuestas salen de fuentes oficiales (BOE, Congreso) y de verificadores de bulos.</p>' +
     '<button class="big" id="other">Elegir otro tema</button><button class="ghost" id="again">Jugar este tema otra vez</button>';
   on('other', temas); const t = tema; on('again', () => temaIntro(t));
