@@ -57,6 +57,8 @@ button:focus-visible,summary:focus-visible{outline:4px solid var(--vio);outline-
 .box{background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;font-size:19px}
 .box b{display:block;margin-bottom:4px}
 .verdict{font-family:"Outfit",sans-serif;font-size:28px;font-weight:800;margin:28px 0 10px}
+.verdict{display:flex;align-items:flex-start;gap:12px;line-height:1.2}
+.vi{flex:none;width:40px;height:40px;margin-top:-3px}
 .verdict.ok{color:var(--ok)}.verdict.no{color:var(--no)}
 .expl p{font-size:20px}
 details{margin:18px 0 4px;border-top:2px solid var(--line);padding-top:14px}
@@ -103,6 +105,8 @@ const srcs = t => t.split('\n').filter(Boolean).map(l => {
   return url && /^https?:\/\//.test(url) ? '<li><a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(lab) + '</a></li>' : '<li>' + esc(lab) + '</li>';
 }).join('');
 const L = 'ABCDE';
+const ICON_OK = '<svg class="vi" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="currentColor"/><path d="M11 21l6 6 12-13" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_NO = '<svg class="vi" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="currentColor"/><path d="M13 13l14 14M27 13L13 27" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>';
 const BACK = '<span aria-hidden="true">←</span> Toca aquí para volver atrás';
 const top = () => window.scrollTo({top:0, behavior:'smooth'});
 const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
@@ -166,7 +170,7 @@ function answer(k){
   });
   const last = i === Q.length - 1;
   const a = document.getElementById('after');
-  a.innerHTML = '<div class="verdict ' + (ok ? 'ok">¡Correcto!' : 'no">No, la respuesta es: ' + esc(q.a)) + '</div><div class="expl">' + cutp(q.e, q.c) + '</div>' +
+  a.innerHTML = '<div class="verdict ' + (ok ? 'ok">' + ICON_OK + '<span>¡Correcto!</span>' : 'no">' + ICON_NO + '<span>No, la respuesta es: ' + esc(q.a) + '</span>') + '</div><div class="expl">' + cutp(q.e, q.c) + '</div>' +
     '<details><summary>Ver de dónde salen los datos</summary><ul>' + srcs(q.s) + '</ul></details>' +
     '<button class="big" id="next">' + (last ? 'Ver resultado' : 'Siguiente pregunta') + '</button>';
   dots();
