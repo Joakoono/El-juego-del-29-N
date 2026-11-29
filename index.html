@@ -15,7 +15,8 @@
 :root{color-scheme:light;--bg:#f4f2ff;--ink:#1d1a5c;--soft:#4b4f9c;--line:#cfcdf3;--vio:#5b4bff;--lil:#dcd8ff;
 --ok:#0d7a3e;--okbg:#dcf7e6;--no:#c0271f;--nobg:#ffe4e0;
 /* escala de texto (respeta el tamaño de letra que tenga puesto el móvil) */
---t-meta:1.0625rem;--t-body:1.3125rem;--t-lead:1.4375rem;--t-h2:1.75rem;--t-h1:2.5rem;
+/* escala: 17 · 21 · 24 · 28 · 40 px (meta · texto · subtítulo · pregunta · título) */
+--t-meta:1.0625rem;--t-body:1.3125rem;--t-h3:1.5rem;--t-h2:1.75rem;--t-h1:2.5rem;--t-lead:var(--t-h3);
 /* espaciado en pasos de 8px */
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px}
 *{box-sizing:border-box;min-width:0}
@@ -30,9 +31,13 @@ body{background:var(--bg);color:var(--ink);font:var(--t-body)/1.6 "Atkinson Hype
 .dots i{flex:1;height:10px;border-radius:5px;background:var(--lil)}
 .dots i.ok{background:var(--ink)}.dots i.no{background:var(--ink)}.dots i.now{background:var(--vio)}
 /* títulos */
-h1,h2{font-family:"Outfit","Atkinson Hyperlegible",sans-serif}
+h1,h2,h3{font-family:"Outfit","Atkinson Hyperlegible",sans-serif}
 h1{font-size:var(--t-h1);font-weight:800;line-height:1.08;letter-spacing:-.01em;margin:0 0 var(--s4);text-wrap:balance}
 h2{font-size:var(--t-h2);font-weight:700;line-height:1.25;margin:0 0 var(--s5);text-wrap:pretty}
+/* subtítulos dentro de las explicaciones: más aire encima que debajo, para que se peguen a su texto */
+h3{font-size:var(--t-h3);font-weight:700;line-height:1.25;margin:calc(var(--s6) + var(--s3)) 0 var(--s2);text-wrap:balance}
+.expl>h3:first-child{margin-top:0}
+h3+.bl{margin-top:var(--s3)}
 .tag{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:var(--t-meta);line-height:1.3;border-radius:999px;padding:6px 16px;margin-bottom:var(--s4)}
 .qn{font-size:var(--t-meta);font-weight:700;color:var(--soft);margin:0 0 var(--s2)}
 /* texto */
@@ -95,7 +100,7 @@ details:not(.more) li{font-size:var(--t-meta);line-height:1.5;margin-bottom:var(
 .conf i{position:absolute;top:-24px;width:11px;height:17px;border-radius:3px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:no-preference){.card{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
-@media(max-width:360px){:root{--t-body:1.25rem;--t-h1:2.125rem;--t-h2:1.5625rem}.wrap{padding-inline:16px}.opt,.tema{font-size:1.25rem}}
+@media(max-width:360px){:root{--t-body:1.25rem;--t-h3:1.375rem;--t-h1:2.125rem;--t-h2:1.5625rem}.wrap{padding-inline:16px}.opt,.tema{font-size:1.25rem}}
 </style>
 </head>
 <body>
@@ -121,7 +126,17 @@ const para = p => { let out = '', txt = [], li = [];
   const flush = () => { if (txt.length) { out += '<p>' + txt.join('<br>') + '</p>'; txt = []; } if (li.length) { out += '<ul class="bl">' + li.map(x => '<li>' + x + '</li>').join('') + '</ul>'; li = []; } };
   p.split('\n').forEach(l => { if (/^• ?/.test(l)) { if (txt.length) flush(); li.push(fmt(l).replace(/^• ?/, '')); } else { if (li.length) flush(); txt.push(fmt(l)); } });
   flush(); return out; };
-const paras = t => t.split(/\n\s*\n/).map(para).join('');
+const HEAD = /^(?!• ?)(?:«?\*\*([^*]+)\*\*»?|([^\n]{2,80}?[^.:;,\s]))$/;
+const h3 = m => '<h3>' + esc(m[1] || m[2]) + '</h3>';
+const BOLDLINE = /^«?\*\*([^*]+)\*\*»?$/;
+const block = (p, k, all) => { let ls = p.trim().split('\n');
+  const j = ls.findIndex((l, n) => n > 0 && n < ls.length - 1 && BOLDLINE.test(l.trim()));
+  if (j > 0) return block(ls.slice(0, j).join('\n'), 0, [0, 0]) + block(ls.slice(j).join('\n'), k, all);
+  const m = HEAD.exec(ls[0].trim());
+  if (m && ls.length > 1) return h3(m) + para(ls.slice(1).join('\n'));
+  if (m && k < all.length - 1) return h3(m);
+  return para(p); };
+const paras = t => t.split(/\n\s*\n/).map(block).join('');
 const cutp = (t, n) => { const ps = t.split(/\n\s*\n/); const n1 = Math.max(1, n || 1);
   return paras(ps.slice(0, n1).join('\n\n')) + (ps.length > n1 ? '<details class="more"><summary>Leer más sobre el tema</summary>' + paras(ps.slice(n1).join('\n\n')) + '</details>' : ''); };
 const srcs = t => t.split('\n').filter(Boolean).map(l => {
